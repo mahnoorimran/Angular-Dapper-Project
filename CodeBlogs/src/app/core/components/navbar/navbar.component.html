@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="#">CodeBlogs</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+    aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a class="nav-link" routerLink="/home">Home <span class="sr-only">(current)</span></a>
+      </li>
+
+      <!-- Admin Dropdown Start -->
+      <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown"
+    aria-expanded="false">
+    Admin
+  </a>
+  <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+    <li>
+        <a class="dropdown-item" *ngIf="authService.getUserRole() === 'Admin'" [routerLink]="'/admin/categories'">Manage Categories</a>
+</li>
+    <!-- <li><a class="dropdown-item" [routerLink]="'/admin/categories/add-category'">Manage Blogs</a></li>
+      -->
+  </ul>
+</li>
+
+      <!-- Admin Dropdown End -->
+
+      
+      <li class="nav-item">
+        <a class="nav-link"  routerLink="/login" *ngIf="!authService.isLoggedIn()">Login</a>
+  <a class="nav-link"  (click)="logout()" *ngIf="authService.isLoggedIn()">Logout</a>
+      </li>
+
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,27 @@
+<div class="container mt-4 ">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Categories List</h2>
+   </div>
+
+  <!-- Categories Table -->
+ <table class="table table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Category Name</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categories; let i = index">
+        <th scope="row">{{ i + 1 }}</th> <!-- Row Number -->
+        <td>{{ category.name }}</td> <!-- Category Name -->
+       
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
